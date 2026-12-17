@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { Clock3, FileText } from 'lucide-react'
+import { AlertTriangle, Clock3, FileText } from 'lucide-react'
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import LogoutButton from '../LogoutButton'
@@ -79,7 +79,13 @@ export default async function ServiceRequestsDashboard() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/dashboard/incidencias"
+              className="inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold hover:bg-muted"
+            >
+              <AlertTriangle className="h-4 w-4 text-amber-600" /> Reportes de problemas
+            </Link>
             <LogoutButton />
             
             <div className="rounded-2xl border bg-card px-4 py-3 text-sm">
